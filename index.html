@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Opis prywatnej integracji Vealo Hermes Backup z Google Drive.">
+  <title>Vealo Hermes Backup — opis integracji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Nawigacja"><a href="index.html" aria-current="page">Opis integracji</a><a href="privacy.html">Polityka prywatności</a></nav>
+    <p class="eyebrow">Prywatna integracja · Google Drive</p>
+    <h1>Vealo Hermes Backup</h1>
+    <p class="lead">Integracja przeznaczona do zapisywania szyfrowanych kopii prywatnego środowiska Hermesa na Dysku Google należącym do operatora.</p>
+    <aside class="notice"><strong>To wyłącznie strona informacyjna.</strong> Nie jest panelem do logowania, przesyłania ani pobierania kopii. Integracja jest w trakcie konfiguracji; publikacja tej strony sama w sobie nie oznacza uruchomienia zdalnego backupu.</aside>
+    <section aria-labelledby="purpose">
+      <h2 id="purpose">Do czego służy integracja?</h2>
+      <p>Jej celem jest zabezpieczenie środowiska pracy przed utratą prywatnego serwera. Zakres obejmuje konfigurację i historię pracy Hermesa oraz kopię wskazanego przez operatora repozytorium kodu. Pliki kopii są przygotowywane lokalnie i szyfrowane przed przesłaniem do Google Drive.</p>
+      <p>Integracja działa jako zwykły skrypt i rclone na prywatnym serwerze. Proces przesyłania kopii nie wymaga modelu AI. Nie jest to aplikacja dla klientów ani część witryny vealo.pl; ta strona nie zmienia działania tamtej witryny.</p>
+    </section>
+    <section aria-labelledby="access">
+      <h2 id="access">Dlaczego potrzebny jest dostęp do Google Drive?</h2>
+      <p>Dostęp umożliwia utworzenie prywatnego folderu kopii, przesłanie zaszyfrowanych archiwów, odczyt ich metadanych oraz pobranie plików w celu sprawdzenia integralności lub odzyskania danych.</p>
+      <p>Wykorzystywany zakres OAuth to <code>https://www.googleapis.com/auth/drive.file</code>. Ogranicza on dostęp do plików utworzonych przez aplikację lub wyraźnie jej udostępnionych przez właściciela. Nie daje ogólnego dostępu do wszystkich dokumentów konta. Workflow pracuje wyłącznie w swoim dedykowanym folderze kopii.</p>
+      <p>Zakres technicznie pozwala również usuwać takie pliki. Aktualny workflow nie przewiduje automatycznego usuwania; zmiana tej zasady wymaga oddzielnej zgody operatora.</p>
+      <p>Nie jest wymagany dostęp do Gmaila, Kalendarza, kontaktów ani innych usług Google. Zgody udziela właściciel konta w oficjalnym ekranie Google; ta strona nie zbiera haseł, kodów ani tokenów.</p>
+    </section>
+    <section aria-labelledby="safety">
+      <h2 id="safety">Bezpieczeństwo i kontrola właściciela</h2>
+      <ul>
+        <li>Do Google Drive mają trafiać wyłącznie zaszyfrowane kopie, nigdy klucz prywatny służący do ich odszyfrowania.</li>
+        <li>Klucz odzyskiwania musi być zachowany osobno, poza serwerem i kopią w chmurze.</li>
+        <li>Kopie nie są udostępniane publicznie ani publikowane w tym repozytorium.</li>
+        <li>Operator może cofnąć zgodę w ustawieniach konta Google. Cofnięcie zgody nie usuwa wcześniej zapisanych kopii.</li>
+      </ul>
+      <p>Zakres użycia danych, przechowywanie i usuwanie opisuje <a href="privacy.html">polityka prywatności tej integracji</a>.</p>
+    </section>
+    <section aria-labelledby="contact">
+      <h2 id="contact">Kontakt z operatorem</h2>
+      <p><a href="mailto:vealo.agency@gmail.com">vealo.agency@gmail.com</a></p>
+    </section>
+    <footer>Vealo Hermes Backup · prywatna integracja operatora, nie oficjalny produkt Google, GitHub ani twórców Hermesa.</footer>
+  </main>
+</body>
+</html>

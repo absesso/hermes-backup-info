@@ -1,0 +1,18 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f5f7fa; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 860px); margin: 2rem auto; padding: clamp(1.2rem, 4vw, 3rem); background: #fff; border: 1px solid #dce3eb; border-radius: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid #dce3eb; }
+a { color: #164fc3; text-underline-offset: 0.18em; }
+a:hover { color: #0c348a; }
+a:focus-visible { outline: 3px solid #80abff; outline-offset: 4px; }
+nav a[aria-current="page"] { font-weight: 700; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.2; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.3rem; line-height: 1.4; margin-top: 2rem; }
+.eyebrow { margin-top: 2rem; color: #4c5e74; font-size: 0.9rem; font-weight: 600; }
+.lead { font-size: 1.13rem; }
+.notice { padding: 1rem 1.2rem; background: #eef4ff; border-left: 4px solid #164fc3; border-radius: 4px; margin: 1.5rem 0; }
+code { overflow-wrap: anywhere; background: #f1f4f8; padding: 0.1rem 0.3rem; border-radius: 4px; }
+li { margin: 0.4rem 0; }
+footer { border-top: 1px solid #dce3eb; margin-top: 2rem; padding-top: 1.2rem; color: #4c5e74; font-size: 0.9rem; }
+@media (max-width: 480px) { main { width: calc(100% - 1rem); margin: 0.5rem auto; border-radius: 8px; } }

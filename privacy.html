@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Zasady prywatności integracji Vealo Hermes Backup używającej Google Drive API.">
+  <title>Polityka prywatności — Vealo Hermes Backup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Nawigacja"><a href="index.html">Opis integracji</a><a href="privacy.html" aria-current="page">Polityka prywatności</a></nav>
+    <p class="eyebrow">Prywatna integracja · Google Drive</p>
+    <h1>Polityka prywatności</h1>
+    <p class="lead">Vealo Hermes Backup — zasady używania danych w prywatnym procesie tworzenia i odzyskiwania kopii.</p>
+    <aside class="notice">Ta polityka dotyczy wyłącznie tej integracji oraz jej strony informacyjnej. Nie zastępuje polityki witryny vealo.pl. Integracja jest w trakcie konfiguracji i nie jest usługą oferowaną publicznie innym użytkownikom.</aside>
+    <section>
+      <h2>1. Operator i kontakt</h2>
+      <p>Integracją zarządza operator prywatnego środowiska Hermesa i autoryzowanego konta Google, korzystający z konta GitHub <strong>absesso</strong>. Kontakt dotyczący tej integracji, jej danych i cofnięcia dostępu: <a href="mailto:vealo.agency@gmail.com">vealo.agency@gmail.com</a>.</p>
+      <p>Aplikacja nie prowadzi rejestracji użytkowników, nie przyjmuje plików od odwiedzających i nie prosi ich o udzielenie dostępu do Google. Zgodę w Google udziela wyłącznie operator dla własnego konta.</p>
+    </section>
+    <section>
+      <h2>2. Jakie dane są dostępne przez Google API?</h2>
+      <p>Aplikacja żąda wyłącznie zakresu <code>https://www.googleapis.com/auth/drive.file</code>. Może tworzyć i obsługiwać pliki utworzone przez nią oraz pliki, które właściciel wyraźnie jej udostępni. Workflow wykorzystuje ten dostęp wyłącznie do dedykowanego folderu kopii.</p>
+      <ul>
+        <li>Zaszyfrowane pliki archiwów zapisywane w folderze kopii oraz pobierane do sprawdzenia lub odzyskiwania.</li>
+        <li>Metadane tych plików: między innymi nazwa, identyfikator, rozmiar, folder nadrzędny, czas modyfikacji i dostępna suma kontrolna.</li>
+        <li>Informacje o właścicielu i uprawnieniach plików, niezbędne do sprawdzenia, że kopia jest prywatna i należy do właściwego konta.</li>
+      </ul>
+      <p>OAuth może udostępnić aplikacji token dostępu i token odświeżania. Są to dane uwierzytelniające, przechowywane wyłącznie w prywatnym magazynie konfiguracji na serwerze operatora, poza publiczną stroną i repozytorium.</p>
+      <p>Integracja nie żąda dostępu do poczty Gmail, Kalendarza, kontaktów ani ogólnego zakresu dostępu do wszystkich plików Dysku.</p>
+    </section>
+    <section>
+      <h2>3. Co może zawierać kopia?</h2>
+      <p>Archiwum przygotowane na prywatnym serwerze może zawierać konfigurację Hermesa, instrukcje, historię pracy, dane uwierzytelniające oraz wskazane przez operatora pliki i historię repozytorium kodu. Nie są to dane zbierane od odwiedzających tę stronę.</p>
+      <p>Ze względu na możliwą poufność tych danych proces jest przeznaczony do szyfrowania archiwum przed wysłaniem. Publiczna strona i publiczne repozytorium zawierają wyłącznie dokumentację; nie zawierają archiwów, ich zawartości, tokenów ani klucza odszyfrowującego.</p>
+    </section>
+    <section>
+      <h2>4. Cel wykorzystania danych i Limited Use</h2>
+      <p>Dane dostępne przez Google Drive API są używane wyłącznie do tworzenia kopii, sprawdzania ich integralności i prywatnego odzyskiwania środowiska operatora. Przesyłanie jest wykonywane przez skrypt i rclone, nie przez model AI.</p>
+      <p>Dane pozyskane przez Google API nie są wykorzystywane w tym workflow do reklamy, profilowania, sprzedaży danych ani trenowania modeli AI. Nie przeglądamy danych konta w celach niezwiązanych z kopią i odzyskiwaniem.</p>
+      <p>Korzystanie z danych otrzymanych za pośrednictwem Google API oraz przekazywanie ich do innych aplikacji odbywa się zgodnie z <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>, w tym z wymaganiami Limited Use. Rozszerzenie zakresu danych lub celu integracji wymaga uprzedniej informacji i ponownej zgody właściciela.</p>
+    </section>
+    <section>
+      <h2>5. Udostępnianie i podmioty zewnętrzne</h2>
+      <p>Dane nie są sprzedawane ani udostępniane reklamodawcom. Kopie trafiają do prywatnego konta Google Drive wskazanego i autoryzowanego przez operatora. Nie są publikowane, współdzielone z innymi użytkownikami ani przekazywane do publicznego repozytorium GitHub.</p>
+      <p>Google zapewnia API i przechowywanie na Dysku; dostawca prywatnego serwera zapewnia infrastrukturę środowiska operatora. Publiczna strona informacyjna jest przeznaczona do hostowania przez GitHub Pages. GitHub nie otrzymuje kopii, tokenów OAuth ani prywatnej konfiguracji przez tę stronę.</p>
+      <p>Google i dostawcy infrastruktury mają własne warunki świadczenia usług i zasady przetwarzania danych. Nie oznacza to dostępu innych użytkowników do prywatnych plików operatora.</p>
+    </section>
+    <section>
+      <h2>6. Przechowywanie i zabezpieczenia</h2>
+      <p>Docelowy proces wysyła archiwum zaszyfrowane przy użyciu age. Do szyfrowania wystarcza publiczny klucz odbiorcy. Właściciel musi zachować prywatny klucz odzyskiwania osobno, poza serwerem i kopią w Google Drive. Samo posiadanie zaszyfrowanej kopii nie zastępuje klucza.</p>
+      <p>Komunikacja z Google API odbywa się przez HTTPS. Pliki klienta OAuth i konfiguracji na serwerze mają ograniczone uprawnienia systemu plików. Przy autoryzacji odpowiedź OAuth nie ma być przesyłana przez publiczny czat.</p>
+      <p>Kopie nie mogą być oznaczane jako „każdy z linkiem” ani publicznie współdzielone przez ten workflow. Opublikowanie tej dokumentacji nie publikuje archiwów ani dostępu do serwera.</p>
+    </section>
+    <section>
+      <h2>7. Retencja, usuwanie i cofnięcie zgody</h2>
+      <p>Stały okres automatycznej rotacji kopii nie został ustalony. Workflow nie usuwa automatycznie wcześniejszych kopii bez osobnej decyzji operatora. Pliki pozostają na prywatnym Dysku do ich usunięcia przez właściciela lub zmiany uzgodnionej polityki; obowiązują także ograniczenia i warunki konta Google.</p>
+      <p>Właściciel może usunąć pliki i folder kopii w Google Drive, usunąć prywatne kopie lokalne oraz cofnąć uprawnienia aplikacji w <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">ustawieniach połączeń konta Google</a>. Cofnięcie zgody zatrzymuje dostęp API, ale samo nie usuwa archiwów. Usunięcie dokumentacji tej strony również nie usuwa kopii.</p>
+      <p>Po zakończeniu korzystania operator powinien usunąć niewymagane już lokalne tokeny i pliki klienta ze swojego magazynu danych uwierzytelniających. Tokeny pozostają potrzebne do działania integracji do momentu zakończenia używania, cofnięcia zgody lub wygaśnięcia dostępu.</p>
+      <p>Pomoc dotycząca dostępu i usunięcia danych: <a href="mailto:vealo.agency@gmail.com">vealo.agency@gmail.com</a>. Przed usunięciem jedynej kopii lub klucza odzyskiwania należy ocenić skutki utraty możliwości odtworzenia danych.</p>
+    </section>
+    <section>
+      <h2>8. Prywatność odwiedzających tę stronę</h2>
+      <p>Ta statyczna strona nie zawiera formularzy, analityki, reklam, skryptów JavaScript ani zewnętrznych fontów. Nie zbiera danych logowania. Dostawca hostingu GitHub Pages może zapisywać adres IP odwiedzającego i dane techniczne w celach bezpieczeństwa, zgodnie z <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">polityką prywatności GitHub</a>.</p>
+      <p>Odnośniki do ustawień i dokumentacji Google oraz GitHub prowadzą do niezależnych stron tych dostawców, na których obowiązują ich własne zasady.</p>
+    </section>
+    <footer><a href="index.html">Powrót do opisu integracji</a> · Vealo Hermes Backup</footer>
+  </main>
+</body>
+</html>
