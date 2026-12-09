@@ -1,0 +1,13 @@
+title = "Repository secret checks"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "provider-credential"
+description = "Provider credential or webhook signing secret"
+regex = '''\b(?:sk-(?:proj-|svcacct-|ant-)?[A-Za-z0-9_-]{32,}|(?:sk|rk|rkcs)_(?:test|live)_[A-Za-z0-9_]{24,}|whsec_[A-Za-z0-9_-]{24,}|github_pat_[A-Za-z0-9_]{40,})\b'''
+
+[[rules]]
+id = "database-password"
+description = "Database URL containing credentials"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb|rediss?|amqps?)(?:\+[a-z0-9_.-]+)?://[^\s/:@]*:[^\s/@]+@'''
