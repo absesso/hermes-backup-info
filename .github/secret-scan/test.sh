@@ -26,6 +26,17 @@ git add data.txt
 echo "$secret" > data.txt
 git commit -qm clean
 git push -q origin main
+printf '%s://user:%s@localhost/db\n' postgresql+psycopg 123 > db.txt
+git add db.txt
+blocked git commit -qm database
+git rm -q --cached db.txt
+touch "$secret" blocked.zip
+git add -f "$secret"
+blocked git commit -qm filename
+git rm -q --cached "$secret"
+git add -f blocked.zip
+blocked git commit -qm archive
+git rm -q --cached blocked.zip
 git add data.txt
 echo clean > data.txt
 blocked git commit -qm staged

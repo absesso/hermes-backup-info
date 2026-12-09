@@ -18,19 +18,29 @@ scan() {
   [[ $rc == 0 && -z $output ]] || fail 'Scanner or Git error. Check installation and history.'
 }
 
+paths() {
+  # Git omits binary contents from patches. Refuse common containers and
+  # private files even when force-added, and scan names without printing them.
+  tr '\0' '\n' | awk '
+    tolower($0) ~ /(^|\/)(id_rsa|id_ed25519|\.env)$|\.(zip|7z|rar|tar|tgz|gz|p12|pfx|pem|key|dpapi|sqlite3|har)$/ { bad=1 }
+    { print }
+    END { if (bad) exit 1 }
+  ' | scan stdin || fail 'Check filenames, archives and private file types.'
+}
+
 history() {
   local tip
   [[ $(git rev-parse --is-shallow-repository) == false ]] || fail 'Full history required.'
   tip=$(git rev-parse --verify --end-of-options "$1^{commit}" 2>/dev/null) || fail 'Expected a commit.'
   # Scan all ancestors, including merged work, first pushes and secrets later removed.
-  git rev-list "$tip" -- >/dev/null
+  git log --full-history -m --no-renames --format= --name-only -z "$tip" -- | paths
   scan git --log-opts="--full-history -m --no-renames $tip --" .
   git log --format=%B "$tip" -- | scan stdin
 }
 
 case "${1:-}" in
   pre-commit)
-    git diff --cached --no-ext-diff --no-textconv --name-only -- >/dev/null
+    git diff --cached --no-ext-diff --no-textconv --diff-filter=AMT --no-renames --name-only -z -- | paths
     scan git --pre-commit --staged . ;;
   commit-msg) scan stdin < "$2" ;;
   pre-push)

@@ -10,6 +10,4 @@ regex = '''\b(?:sk-(?:proj-|svcacct-|ant-)?[A-Za-z0-9_-]{32,}|(?:sk|rk|rkcs)_(?:
 [[rules]]
 id = "database-password"
 description = "Database URL containing credentials"
-regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis[s]?|amqp[s]?)://[^\s/:@]*:([^\s/@]{6,})@'''
-secretGroup = 1
-entropy = 3.2
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb|rediss?|amqps?)(?:\+[a-z0-9_.-]+)?://[^\s/:@]*:[^\s/@]+@'''
